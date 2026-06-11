@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailFlow Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <header>
+    <div class="logo-row">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+        <line x1="4" y1="22" x2="4" y2="15"></line>
+      </svg>
+      <h1>RAIL<span class="accent">FLOW</span></h1>
+    </div>
+    <p class="tagline">Delay Risk Advisor</p>
+  </header>
+
+  <!-- Status indicator -->
+  <div id="status-card" class="card status-card">
+    <div class="status-dot active"></div>
+    <span id="status-text">Extension Active</span>
+  </div>
+
+  <!-- Manual train lookup -->
+  <section class="card">
+    <h2 class="section-title">Quick Lookup</h2>
+    <form id="lookup-form">
+      <div class="input-wrapper">
+        <input type="text" id="train-input" placeholder="Enter 5-digit train no." maxlength="5" pattern="\d{5}" required>
+        <button type="submit" id="search-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- Loading -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <span>Fetching data...</span>
+    </div>
+
+    <!-- Error -->
+    <div id="error-box" class="error-box hidden">
+      <span id="error-msg"></span>
+    </div>
+
+    <!-- Result -->
+    <div id="result" class="result-card hidden">
+      <div class="result-header">
+        <div>
+          <h3 id="result-name" class="result-train-name">—</h3>
+          <span id="result-trainno" class="result-trainno">#00000</span>
+        </div>
+        <div id="result-risk-badge" class="risk-badge">—</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item" title="Official punctuality is measured only at the final destination. The train may still be delayed at intermediate stations.">
+          <div class="stat-value green" id="stat-ontime">—</div>
+          <div class="stat-label">Dest. On-Time ⓘ</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value amber" id="stat-avgdelay">—</div>
+          <div class="stat-label">Route Avg</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value red" id="stat-late">—</div>
+          <div class="stat-label">Peak Delay</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value blue" id="stat-runs">—</div>
+          <div class="stat-label">Runs</div>
+        </div>
+      </div>
+
+      <div class="reliability-section">
+        <div class="reliability-track">
+          <div id="reliability-fill" class="reliability-fill"></div>
+        </div>
+        <span id="reliability-label" class="reliability-text">Reliability: —</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Actions -->
+  <section class="actions">
+    <button id="clear-cache-btn" class="action-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+      Clear Cache
+    </button>
+  </section>
+
+  <footer>
+    <p>Powered by runningstatus.in &bull; v1.0</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

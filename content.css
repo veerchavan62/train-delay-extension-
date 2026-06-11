@@ -1,0 +1,11 @@
+/* RailFlow Advisor — Content Script Styles */
+/* These are applied to the IRCTC page directly (non-shadow elements) */
+
+.railflow-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-left: 8px !important;
+  position: relative !important;
+  z-index: 9999 !important;
+  vertical-align: middle !important;
+}
